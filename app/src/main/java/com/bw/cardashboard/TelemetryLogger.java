@@ -104,8 +104,8 @@ public class TelemetryLogger {
         boolean writeHeader = !csvFile.exists() || csvFile.length() == 0;
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(csvFile, true))) {
             if (writeHeader) {
-                bw.write("time,speed_kmh,gear,soc_pct,ev_range_km,fuel_pct,fuel_range_km,"
-                        + "hv_v,steer_deg,trip_s,maint_km,pm25_in,pm25_out,outside_c,solar");
+                bw.write("time,speed_kmh,gear,soc_pct,fuel_pct,"
+                        + "hv_v,steer_deg,pm25_in,pm25_out,outside_c,solar");
                 bw.newLine();
             }
             for (String line : pendingRows) {
@@ -152,10 +152,10 @@ public class TelemetryLogger {
         }
         pendingDateKey = dateKey;
         pendingRows.add(String.format(Locale.US,
-                "%s,%.1f,%s,%.1f,%.0f,%d,%d,%.1f,%.1f,%d,%d,%d,%d,%.1f,%.1f",
+                "%s,%.1f,%s,%.1f,%d,%.1f,%.1f,%d,%d,%.1f,%.1f",
                 timeStr, s.speedKmh, VehicleState.formatGear(s.gear),
-                s.socPercent, s.evRangeKm, s.fuelPercent, s.fuelRangeKm,
-                s.hvVoltageV, s.steeringAngleDeg, s.tripSeconds, s.maintRemainKm,
+                s.socPercent, s.fuelPercent,
+                s.hvVoltageV, s.steeringAngleDeg,
                 s.pm25Inside, s.pm25Outside, s.outsideTempC, s.solarIntensity));
         if (pendingRows.size() >= 10) {
             flush();

@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_root"
+    android:background="@drawable/bg_root">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:orientation="vertical"
     android:paddingLeft="12dp"
     android:paddingTop="8dp"
@@ -41,6 +45,19 @@
             android:textSize="13sp" />
 
         <TextView
+            android:id="@+id/btnEditLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:layout_marginRight="8dp"
+            android:background="@drawable/bg_button_dark"
+            android:gravity="center"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="布局"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp" />
+
+        <TextView
             android:id="@+id/btnHistory"
             android:layout_width="wrap_content"
             android:layout_height="28dp"
@@ -67,6 +84,80 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- 编辑模式控制条（默认隐藏） -->
+    <LinearLayout
+        android:id="@+id/layoutEditBar"
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/bg_inner_box"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingRight="10dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="布局编辑：长按拖动卡片可互换位置 · 点击卡片可切换模块(如天天动听频谱)/隐藏"
+            android:textColor="@color/accent_amber"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/btnOpenFullscreenSpectrum"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:layout_marginRight="8dp"
+            android:background="@drawable/bg_button_dark"
+            android:gravity="center"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:text="全屏频谱"
+            android:textColor="@color/accent_cyan"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/btnToggleCenterMode"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:layout_marginRight="8dp"
+            android:background="@drawable/bg_button_dark"
+            android:gravity="center"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:text="切纯数据圆环"
+            android:textColor="@color/accent_cyan"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/btnResetLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:layout_marginRight="8dp"
+            android:background="@drawable/bg_button_dark"
+            android:gravity="center"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:text="恢复默认"
+            android:textColor="@color/text_primary"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/btnDoneLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:background="@drawable/bg_button_cyan"
+            android:gravity="center"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="完成"
+            android:textColor="@color/accent_cyan"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
     <!-- 主体：左列 3 卡 + 中央放大版「公路之王」变脸 C 位 + 右列 3 卡 -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -75,8 +166,9 @@
         android:baselineAligned="false"
         android:orientation="horizontal">
 
-        <!-- ================= 左列 (3 卡)：方向盘转角 / 车速与行程 / 纯 60s 车速波形 ================= -->
+        <!-- ================= 左列 (3 卡) ================= -->
         <LinearLayout
+            android:id="@+id/leftCol"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_marginRight="10dp"
@@ -85,6 +177,7 @@
 
             <!-- 1. 方向盘实时转角（无左上标题，大号字） -->
             <LinearLayout
+                android:id="@+id/cardSteer"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginBottom="8dp"
@@ -154,8 +247,9 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- 2. 车速与挡位 + 本次行程（无左上标题，大号车速） -->
+            <!-- 2. 车速与挡位（已去掉本次行程） -->
             <LinearLayout
+                android:id="@+id/cardSpeed"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginBottom="8dp"
@@ -242,20 +336,12 @@
                         android:text="本次最高: 0.0 km/h"
                         android:textColor="@color/accent_amber"
                         android:textSize="11sp" />
-
-                    <TextView
-                        android:id="@+id/tvTripTime"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="monospace"
-                        android:text="本次行程: 00:00:00"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
             <!-- 3. 纯 60s 车速波形（无左上标题） -->
             <LinearLayout
+                android:id="@+id/cardSpdWave"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
@@ -320,15 +406,7 @@
                     android:id="@+id/tvKingStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_inner_box"
-                    android:paddingLeft="12dp"
-                    android:paddingTop="3dp"
-                    android:paddingRight="12dp"
-                    android:paddingBottom="3dp"
-                    android:text="P挡摸鱼中"
-                    android:textColor="@color/accent_cyan"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:visibility="gone" />
             </LinearLayout>
 
             <com.bw.cardashboard.ui.RoadKingFaceView
@@ -349,8 +427,9 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- ================= 右列 (3 卡)：高压母线电压+波形 / 能源与双续航 / 座舱空气与环境 ================= -->
+        <!-- ================= 右列 (3 卡) ================= -->
         <LinearLayout
+            android:id="@+id/rightCol"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1.15"
@@ -358,6 +437,7 @@
 
             <!-- 4. 高压母线电压 + 60s 电压波形 -->
             <LinearLayout
+                android:id="@+id/cardHvWave"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginBottom="8dp"
@@ -428,6 +508,7 @@
 
             <!-- 5. 能源与双续航 -->
             <LinearLayout
+                android:id="@+id/cardEnergy"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginBottom="8dp"
@@ -557,6 +638,7 @@
 
             <!-- 6. 座舱空气与环境（3 个对齐方框 + 单位） -->
             <LinearLayout
+                android:id="@+id/cardEnv"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
@@ -697,6 +779,143 @@
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
+
+            <!-- 7. 天天动听多样式音频频谱（默认隐藏，布局编辑可替换到任意槽位） -->
+            <LinearLayout
+                android:id="@+id/cardSpectrum"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvSpectrumSource"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="⚡ 驾驶律动"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tvSpectrumStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="6dp"
+                        android:background="@drawable/bg_inner_box"
+                        android:paddingLeft="8dp"
+                        android:paddingTop="2dp"
+                        android:paddingRight="8dp"
+                        android:paddingBottom="2dp"
+                        android:text="经典青绿柱状 + 下落帽 ▾"
+                        android:textColor="@color/accent_cyan"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnSpectrumFullscreen"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_button_dark"
+                        android:paddingLeft="7dp"
+                        android:paddingTop="2dp"
+                        android:paddingRight="7dp"
+                        android:paddingBottom="2dp"
+                        android:text="全屏"
+                        android:textColor="@color/text_primary"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <com.bw.cardashboard.ui.SpectrumCardView
+                    android:id="@+id/spectrumCardView"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>
+
+<!-- 全屏沉浸频谱模式 -->
+<FrameLayout
+    android:id="@+id/layoutSpectrumFullscreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#050911"
+    android:padding="20dp"
+    android:visibility="gone">
+
+    <com.bw.cardashboard.ui.SpectrumCardView
+        android:id="@+id/fullscreenSpectrumView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="10dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvFsSpeedGear"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="0.0 km/h · P 挡"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvFsSource"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_weight="1"
+            android:text="⚡ 驾驶律动"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/btnFsStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:layout_marginRight="10dp"
+            android:background="@drawable/bg_button_dark"
+            android:gravity="center"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="样式：经典青绿柱状 + 下落帽 ▾"
+            android:textColor="@color/accent_cyan"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/btnExitFullscreen"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_button_cyan"
+            android:gravity="center"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:text="退出全屏"
+            android:textColor="@color/accent_cyan"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>
+</FrameLayout>
