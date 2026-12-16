@@ -146,17 +146,7 @@ public final class AudioSpectrumEngine {
         }
 
         boolean realAudio = gotEnergy || (now - lastRealAudioMs < AUDIO_TIMEOUT_MS);
-        if (!realAudio) {
-            // 驾驶律动兜底模式：根据车速与纵向 G 值生成流畅脉冲
-            float energy = Math.min(1f, 0.22f + speedKmh / 140f + Math.abs(accelG) * 1.4f);
-            rhythmPhase += 0.14f + Math.min(0.22f, speedKmh / 350f);
-            if (rhythmPhase > 62.83f) rhythmPhase -= 62.83f;
-            for (int b = 0; b < BAND_COUNT; b++) {
-                double wave = Math.abs(Math.sin(rhythmPhase * 1.35 + b * 0.42)
-                        * Math.cos(rhythmPhase * 0.65 - b * 0.19));
-                target[b] = (float) Math.min(1.0, 0.10 + energy * 0.72 * wave);
-            }
-        }
+        // 无真实音频时保持目标值为 0，让频谱柱自然平滑回落至静止（不使用模拟驾驶律动）
 
         for (int b = 0; b < BAND_COUNT; b++) {
             float prev = bands[b];

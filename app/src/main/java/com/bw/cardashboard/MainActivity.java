@@ -69,7 +69,7 @@ public class MainActivity extends Activity implements BwCarClient.Listener {
     private SteeringWheelView steeringWheelView;
     private TextView tvSteerAngle, tvMaintKm;
 
-    private TextView tvAirBadge, tvPm25In, tvPm25Out, tvOutsideTemp, tvSolar;
+    private TextView tvAirBadge, tvPm25In, tvPm25Out, tvSolar;
 
     private RoadKingFaceView roadKingFaceView;
     private TextView tvKingStatus, tvKingGValue;
@@ -114,7 +114,7 @@ public class MainActivity extends Activity implements BwCarClient.Listener {
                     && layoutSpectrumFullscreen.getVisibility() == View.VISIBLE) {
                 fullscreenSpectrumView.updateSpectrum(bands, peaks);
             }
-            String srcTxt = realAudio ? "♪ 实时音频" : "⚡ 驾驶律动";
+            String srcTxt = realAudio ? "♪ 实时音频" : "♪ 等待音频";
             if (tvSpectrumSource != null) tvSpectrumSource.setText(srcTxt);
             if (tvFsSource != null) tvFsSource.setText(srcTxt);
         });
@@ -198,7 +198,6 @@ public class MainActivity extends Activity implements BwCarClient.Listener {
         tvAirBadge = findViewById(R.id.tvAirBadge);
         tvPm25In = findViewById(R.id.tvPm25In);
         tvPm25Out = findViewById(R.id.tvPm25Out);
-        tvOutsideTemp = findViewById(R.id.tvOutsideTemp);
         tvSolar = findViewById(R.id.tvSolar);
 
         spectrumCardView = findViewById(R.id.spectrumCardView);
@@ -562,7 +561,6 @@ public class MainActivity extends Activity implements BwCarClient.Listener {
         } else {
             tvPm25Out.setTextColor(Color.parseColor("#F43F5E"));
         }
-        tvOutsideTemp.setText(String.format(Locale.US, "车外温度: %.1f℃", s.outsideTempC));
         tvSolar.setText(String.format(Locale.US, "%.1f W/m²", s.solarIntensity));
         if (s.solarIntensity < 150f) {
             tvSolar.setTextColor(Color.parseColor("#22D3EE"));

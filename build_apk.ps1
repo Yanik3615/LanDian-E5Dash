@@ -44,8 +44,8 @@ $aaptRules = "$buildDir\aapt_rules.pro"
     --proguard $aaptRules `
     --min-sdk-version 28 `
     --target-sdk-version 28 `
-    --version-code 1 `
-    --version-name "1.0.0" `
+    --version-code 3 `
+    --version-name "1.1.1" `
     -R $resZip `
     --auto-add-overlay
 if ($LASTEXITCODE -ne 0) { throw "aapt2 link failed ($LASTEXITCODE)" }
